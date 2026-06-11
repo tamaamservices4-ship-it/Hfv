@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-ink-800 bg-cream antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
+
+::selection {
+  @apply bg-coral-200 text-ink-900;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFC3CA;
+  border-radius: 999px;
+  border: 2px solid #FFF8F1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF96A4;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-coral-500 via-coral-500 to-indigo-500;
+  }
+
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-7 py-3.5 font-display font-semibold text-white shadow-soft transition-all duration-300 hover:bg-coral-600 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink-900 bg-transparent px-7 py-3.5 font-display font-semibold text-ink-900 transition-all duration-300 hover:bg-ink-900 hover:text-cream hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-display font-semibold text-ink-900 shadow-soft transition-all duration-300 hover:bg-sunny-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, #FFE1E4 25%, #FFF1F2 50%, #FFE1E4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
