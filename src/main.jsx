@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { HashRouter } from 'react-router-dom'
 import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/500.css'
 import '@fontsource/poppins/600.css'
@@ -16,12 +16,12 @@ import { WishlistProvider } from './context/WishlistContext.jsx'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <WishlistProvider>
         <CartProvider>
           <App />
         </CartProvider>
       </WishlistProvider>
-    </BrowserRouter>
+    </HashRouter>
   </React.StrictMode>,
 )
