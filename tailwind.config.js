@@ -78,6 +78,12 @@ export default {
         soft: '0 10px 40px -12px rgba(26, 27, 46, 0.18)',
         glow: '0 0 0 4px rgba(255, 77, 109, 0.15)',
         card: '0 8px 24px -8px rgba(26, 27, 46, 0.15)',
+        premium:
+          '0 1px 2px rgba(26,27,46,0.04), 0 4px 8px rgba(26,27,46,0.04), 0 12px 24px -6px rgba(26,27,46,0.10), 0 30px 60px -20px rgba(26,27,46,0.16)',
+        'coral-glow': '0 18px 50px -12px rgba(255, 77, 109, 0.55)',
+        'indigo-glow': '0 18px 50px -12px rgba(91, 95, 239, 0.5)',
+        'mint-glow': '0 18px 50px -12px rgba(31, 203, 163, 0.5)',
+        'inner-light': 'inset 0 1px 0 0 rgba(255,255,255,0.6)',
       },
       keyframes: {
         float: {
@@ -111,6 +117,28 @@ export default {
           '0%': { transform: 'scale(0.8)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
+        gradientShift: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+        auroraMove: {
+          '0%': { transform: 'translate3d(0,0,0) scale(1)' },
+          '33%': { transform: 'translate3d(4%, -6%, 0) scale(1.1)' },
+          '66%': { transform: 'translate3d(-4%, 4%, 0) scale(0.95)' },
+          '100%': { transform: 'translate3d(0,0,0) scale(1)' },
+        },
+        sheen: {
+          '0%': { transform: 'translateX(-150%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(250%) skewX(-20deg)' },
+        },
+        glowPulse: {
+          '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+          '50%': { opacity: '0.85', transform: 'scale(1.08)' },
+        },
+        floatTilt: {
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+        },
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
@@ -121,10 +149,24 @@ export default {
         shimmer: 'shimmer 2.5s linear infinite',
         wiggle: 'wiggle 1.2s ease-in-out infinite',
         popIn: 'popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'gradient-shift': 'gradientShift 6s ease infinite',
+        aurora: 'auroraMove 18s ease-in-out infinite',
+        'aurora-slow': 'auroraMove 26s ease-in-out infinite',
+        sheen: 'sheen 1.1s ease-out',
+        'glow-pulse': 'glowPulse 5s ease-in-out infinite',
+        'float-tilt': 'floatTilt 7s ease-in-out infinite',
       },
       backgroundImage: {
         'grid-pattern':
           'linear-gradient(rgba(26,27,46,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(26,27,46,0.04) 1px, transparent 1px)',
+        'mesh-light':
+          'radial-gradient(at 18% 18%, rgba(255,77,109,0.18) 0px, transparent 45%), radial-gradient(at 82% 12%, rgba(91,95,239,0.16) 0px, transparent 45%), radial-gradient(at 70% 80%, rgba(255,200,69,0.16) 0px, transparent 45%), radial-gradient(at 22% 78%, rgba(31,203,163,0.14) 0px, transparent 45%)',
+        'shine-overlay':
+          'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.55) 48%, transparent 66%)',
+      },
+      transitionTimingFunction: {
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

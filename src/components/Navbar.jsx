@@ -38,7 +38,9 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? 'bg-cream/90 shadow-sm backdrop-blur-md' : 'bg-cream'
+        scrolled
+          ? 'glass shadow-[0_8px_30px_-12px_rgba(26,27,46,0.18)]'
+          : 'border-b border-transparent bg-cream/70 backdrop-blur-sm'
       }`}
     >
       <div className="container-px mx-auto flex h-20 items-center justify-between gap-4">
@@ -77,7 +79,7 @@ export default function Navbar() {
                     transition={{ duration: 0.2, ease: 'easeOut' }}
                     className="absolute left-1/2 top-full z-50 w-[480px] -translate-x-1/2 pt-3"
                   >
-                    <div className="grid grid-cols-2 gap-6 rounded-3xl border border-ink-900/5 bg-white p-6 shadow-soft">
+                    <div className="grid grid-cols-2 gap-6 rounded-3xl card-premium p-6">
                       <div className="grid grid-cols-2 content-start gap-1">
                         {item.mega.links.map((link) => (
                           <Link

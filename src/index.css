@@ -11,11 +11,19 @@ html {
 }
 
 body {
-  @apply font-body text-ink-800 bg-cream antialiased;
+  @apply font-body text-ink-800 antialiased;
+  background-color: #FFF8F1;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 77, 109, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(91, 95, 239, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(255, 200, 69, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(31, 203, 163, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
   @apply font-display;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -31,33 +39,69 @@ h1, h2, h3, h4, h5, h6 {
   background: #FFF8F1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FFC3CA;
+  background: linear-gradient(180deg, #FFC3CA, #FF96A4);
   border-radius: 999px;
   border: 2px solid #FFF8F1;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF96A4;
+  background: linear-gradient(180deg, #FF96A4, #FF6B81);
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-coral-500 via-coral-500 to-indigo-500;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #FF4D6D 0%, #F22B53 30%, #5B5FEF 70%, #5B5FEF 100%);
+  }
+
+  /* Animated, continuously shifting gradient text */
+  .text-gradient-animated {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #FF4D6D, #FFB627, #5B5FEF, #1FCBA3, #FF4D6D);
+    background-size: 280% 280%;
+    animation: gradientShift 7s ease infinite;
   }
 
   .container-px {
     @apply px-4 sm:px-6 lg:px-10;
   }
 
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-dark {
+    background: rgba(26, 27, 46, 0.55);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Premium primary button with light sweep on hover */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-7 py-3.5 font-display font-semibold text-white shadow-soft transition-all duration-300 hover:bg-coral-600 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 font-display font-semibold text-white shadow-coral-glow transition-all duration-300 ease-smooth hover:-translate-y-0.5 active:translate-y-0;
+    background-image: linear-gradient(120deg, #FF6B81 0%, #FF4D6D 45%, #F22B53 100%);
+  }
+  .btn-primary::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-0;
+    background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 66%);
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  .btn-primary:hover::after {
+    @apply opacity-100;
+    animation: sheen 1.1s ease-out;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink-900 bg-transparent px-7 py-3.5 font-display font-semibold text-ink-900 transition-all duration-300 hover:bg-ink-900 hover:text-cream hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink-900/15 bg-white/60 px-7 py-3.5 font-display font-semibold text-ink-900 backdrop-blur-md transition-all duration-300 ease-smooth hover:border-ink-900 hover:bg-ink-900 hover:text-cream hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-display font-semibold text-ink-900 shadow-soft transition-all duration-300 hover:bg-sunny-300 hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-display font-semibold text-ink-900 shadow-premium transition-all duration-300 ease-smooth hover:bg-sunny-300 hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .chip {
@@ -66,6 +110,45 @@ h1, h2, h3, h4, h5, h6 {
 
   .section-pad {
     @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  /* Premium card surface */
+  .card-premium {
+    @apply rounded-3xl border border-white/70 bg-white/80 shadow-premium backdrop-blur-md;
+  }
+
+  /* Gradient ring border (use as wrapper) */
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(120deg, #FF4D6D, #5B5FEF, #1FCBA3);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .perspective {
+    perspective: 1000px;
+  }
+
+  /* Decorative noise/texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -81,4 +164,36 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(90deg, #FFE1E4 25%, #FFF1F2 50%, #FFE1E4 75%);
   background-size: 200% 100%;
   animation: shimmer 2.5s linear infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes sheen {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

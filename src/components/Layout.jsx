@@ -6,13 +6,15 @@ import Footer from './Footer'
 import CartDrawer from './CartDrawer'
 import WhatsAppButton from './WhatsAppButton'
 import ScrollToTop from './ScrollToTop'
+import ScrollProgress from './ScrollProgress'
 
 export default function Layout() {
   const location = useLocation()
   const element = useOutlet()
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col">
+      <ScrollProgress />
       <ScrollToTop />
       <AnnouncementBar />
       <Navbar />

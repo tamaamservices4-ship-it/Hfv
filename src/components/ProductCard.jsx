@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, ShoppingBag } from 'lucide-react'
 import ClothingIllustration from './illustrations/ClothingIllustration'
+import TiltCard from './TiltCard'
 import Rating from './Rating'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -36,11 +37,12 @@ export default function ProductCard({ product, index = 0 }) {
       transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.4) }}
       className="group relative"
     >
-      <Link to={`/product/${product.id}`} className="block">
-        <div
-          className="relative overflow-hidden rounded-3xl transition-shadow duration-300 group-hover:shadow-card"
-          style={{ backgroundColor: `${swatch.value}1A` }}
+      <Link to={`/product/${product.id}`} className="block perspective">
+        <TiltCard
+          max={9}
+          className="relative overflow-hidden rounded-3xl border border-white/60 shadow-sm transition-shadow duration-300 group-hover:shadow-premium"
         >
+          <div className="absolute inset-0" style={{ backgroundColor: `${swatch.value}1A` }} />
           <div className="absolute left-3 top-3 z-10 flex flex-col gap-1.5">
             {product.isNew && <span className="chip bg-mint-400 text-white shadow-sm">New</span>}
             {product.isSale && discount && (
@@ -55,11 +57,14 @@ export default function ProductCard({ product, index = 0 }) {
             <Heart className={`h-4 w-4 transition-colors ${wishlisted ? 'fill-coral-500 text-coral-500' : ''}`} />
           </button>
 
-          <div className="aspect-square p-7 transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-3 sm:p-9">
-            <ClothingIllustration type={product.type} color={swatch.value} className="h-full w-full drop-shadow-sm" />
+          <div
+            className="relative aspect-square p-7 transition-transform duration-500 ease-smooth group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-3 sm:p-9"
+            style={{ transform: 'translateZ(40px)' }}
+          >
+            <ClothingIllustration type={product.type} color={swatch.value} className="h-full w-full drop-shadow-md" />
           </div>
 
-          <div className="absolute inset-x-3 bottom-3 translate-y-14 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="absolute inset-x-3 bottom-3 z-10 translate-y-14 opacity-0 transition-all duration-300 ease-smooth group-hover:translate-y-0 group-hover:opacity-100">
             <button
               onClick={handleQuickAdd}
               className="flex w-full items-center justify-center gap-2 rounded-full bg-ink-900 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-coral-500"
@@ -67,7 +72,7 @@ export default function ProductCard({ product, index = 0 }) {
               <ShoppingBag className="h-4 w-4" /> Quick Add
             </button>
           </div>
-        </div>
+        </TiltCard>
 
         <div className="mt-3.5 space-y-1.5 px-0.5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-ink-300">
